@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: #f5f5f5; }
+        .product-main-container { display: flex; gap: 40px; margin: 40px auto; max-width: 1100px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 32px; }
+        .product-gallery { flex: 1; display: flex; flex-direction: column; align-items: center; }
+        .main-image { width: 340px; height: 400px; object-fit: contain; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); background: #fafafa; }
+        .thumbnails { display: flex; gap: 10px; margin-top: 18px; }
+        .thumbnails img { width: 60px; height: 60px; object-fit: contain; border: 2px solid #eee; border-radius: 4px; cursor: pointer; transition: border 0.2s; }
+        .thumbnails img.selected { border: 2px solid #2874f0; }
+        .product-info { flex: 2; display: flex; flex-direction: column; gap: 16px; }
+        .product-title { font-size: 2.1rem; font-weight: 600; }
+        .product-brand { color: #888; font-size: 1rem; margin-bottom: 4px; }
+        .product-rating { color: #ffb400; font-size: 1.1rem; margin-bottom: 6px; }
+        .product-price { font-size: 1.7rem; color: #fb641b; font-weight: 600; }
+        .product-old-price { color: #888; text-decoration: line-through; margin-left: 10px; font-size: 1.1rem; }
+        .product-offer { color: #388e3c; font-weight: 500; margin-left: 12px; }
+        .product-size, .product-qty { margin: 10px 0; }
+        .product-actions { display: flex; gap: 16px; margin-top: 18px; }
+        .product-actions button { padding: 12px 28px; border: none; border-radius: 4px; font-size: 1.1rem; cursor: pointer; transition: background 0.2s; }
+        .add-cart { background: #ff9f00; color: #fff; }
+        .wishlist { background: #fff; color: #2874f0; border: 1px solid #2874f0; }
+        .buy-now { background: #fb641b; color: #fff; }
+        .compare { background: #eee; color: #333; }
+        .delivery-info, .offers-info { background: #f1f8e9; padding: 10px 18px; border-radius: 5px; margin: 8px 0; font-size: 1rem; }
+        .tabbed-section { margin-top: 36px; }
+        .tabs { display: flex; gap: 18px; border-bottom: 2px solid #eee; }
+        .tab { padding: 10px 22px; cursor: pointer; font-weight: 500; color: #888; border: none; background: none; border-bottom: 2px solid transparent; transition: color 0.2s, border 0.2s; }
+        .tab.active { color: #2874f0; border-bottom: 2px solid #2874f0; }
+        .tab-content { padding: 22px 0; color: #444; }
+        .review { border-bottom: 1px solid #eee; padding: 12px 0; }
+        .review:last-child { border-bottom: none; }
+        @media (max-width: 900px) {
+            .product-main-container { flex-direction: column; padding: 18px; }
+            .product-gallery { align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <div class="product-main-container">
+        <div class="product-gallery">
+            <img id="main-image" class="main-image" src="" alt="Product Image">
+            <div class="thumbnails" id="thumbnails"></div>
+        </div>
+        <div class="product-info">
+            <div class="product-brand" id="prod-brand">Brand Name</div>
+            <div class="product-title" id="prod-title">Product Name</div>
+            <div class="product-rating" id="prod-rating">★★★★☆ (120 ratings)</div>
+            <div>
+                <span class="product-price" id="prod-price">₹0</span>
+                <span class="product-old-price" id="prod-old-price">₹0</span>
+                <span class="product-offer" id="prod-offer">20% off</span>
+            </div>
+            <div class="offers-info">Extra ₹100 off on first purchase. Free shipping on orders above ₹999.</div>
+            <div class="delivery-info">Delivery by <b>Tomorrow</b> | <span style="color:#388e3c">Free</span></div>
+            <div class="product-size">
+                <label for="size">Size:</label>
+                <select id="prod-size">
+                    <option value="50ml">50ml</option>
+                    <option value="100ml">100ml</option>
+                    <option value="150ml">150ml</option>
+                </select>
+            </div>
+            <div class="product-qty">
+                <label for="qty">Quantity:</label>
+                <input type="number" id="prod-qty" min="1" value="1" style="width:60px;">
+            </div>
+            <div class="product-actions">
+                <button class="add-cart">Add to Cart</button>
+                <button class="buy-now">Buy Now</button>
+                <button class="wishlist">Wishlist</button>
+                <button class="compare">Compare</button>
+            </div>
+        </div>
+    </div>
+    <div class="tabbed-section">
+        <div class="tabs">
+            <button class="tab active" data-tab="desc">Description</button>
+            <button class="tab" data-tab="specs">Specifications</button>
+            <button class="tab" data-tab="reviews">Reviews</button>
+        </div>
+        <div class="tab-content" id="tab-desc">
+            <div id="prod-desc">Product description goes here.</div>
+        </div>
+        <div class="tab-content" id="tab-specs" style="display:none;">
+            <ul>
+                <li>Brand: <span id="spec-brand">Brand Name</span></li>
+                <li>Size: <span id="spec-size">100ml</span></li>
+                <li>Type: Eau de Parfum</li>
+                <li>Country of Origin: France</li>
+            </ul>
+        </div>
+        <div class="tab-content" id="tab-reviews" style="display:none;">
+            <div class="review"><b>Priya S.</b> ★★★★★<br>"Amazing fragrance, lasts all day!"</div>
+            <div class="review"><b>Rahul K.</b> ★★★★☆<br>"Good value for money, fast delivery."</div>
+            <div class="review"><b>Simran P.</b> ★★★★☆<br>"Nice packaging and authentic product."</div>
+        </div>
+    </div>
+    <script src="product.js"></script>
+</body>
+</html> 

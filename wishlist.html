@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: #f1f3f6; }
+        .wishlist-main { max-width: 1100px; margin: 40px auto; display: flex; flex-direction: column; gap: 18px; }
+        .wishlist-title { font-size: 2rem; font-weight: 700; color: #2874f0; margin-bottom: 18px; letter-spacing: 1px; }
+        .wishlist-list { display: flex; flex-direction: column; gap: 18px; }
+        .wishlist-card { background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(40,116,240,0.06); display: flex; align-items: center; gap: 24px; padding: 28px 32px; transition: box-shadow 0.2s; position: relative; }
+        .wishlist-card:hover { box-shadow: 0 6px 24px rgba(40,116,240,0.13); }
+        .wishlist-img { width: 90px; height: 90px; object-fit: contain; border-radius: 8px; background: #f7faff; }
+        .wishlist-info { flex: 1; }
+        .wishlist-title2 { font-size: 1.18rem; font-weight: 600; color: #222; margin-bottom: 6px; }
+        .wishlist-price { font-size: 1.1rem; color: #2874f0; font-weight: 600; }
+        .wishlist-actions { display: flex; gap: 12px; margin-top: 8px; }
+        .wishlist-btn { padding: 8px 22px; border: none; border-radius: 6px; font-size: 1.05rem; font-weight: 500; cursor: pointer; transition: background 0.2s; }
+        .wishlist-addcart { background: #ff9f00; color: #fff; }
+        .wishlist-remove { background: #eee; color: #2874f0; border: 1px solid #2874f0; }
+        .empty-wishlist { text-align: center; color: #888; font-size: 1.2rem; margin-top: 80px; }
+        @media (max-width: 900px) {
+            .wishlist-card { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wishlist-main">
+        <div class="wishlist-title">My Wishlist</div>
+        <div class="wishlist-list" id="wishlist-list">
+            <!-- Wishlist items will be injected here -->
+        </div>
+    </div>
+    <script src="wishlist.js"></script>
+</body>
+</html> 

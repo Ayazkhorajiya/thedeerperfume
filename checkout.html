@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: #f1f3f6; }
+        .checkout-main { max-width: 1200px; margin: 40px auto; display: flex; gap: 32px; }
+        .checkout-steps { flex: 2.2; display: flex; flex-direction: column; gap: 18px; }
+        .step-card { background: #fff; border-radius: 10px; box-shadow: 0 2px 12px rgba(40,116,240,0.06); padding: 0 0 0 0; margin-bottom: 0; }
+        .step-header { display: flex; align-items: center; gap: 16px; padding: 22px 32px; border-bottom: 1px solid #f1f3f6; cursor: pointer; font-size: 1.15rem; font-weight: 600; color: #2874f0; background: #f7faff; border-radius: 10px 10px 0 0; }
+        .step-header.completed { color: #388e3c; }
+        .step-header .step-num { width: 32px; height: 32px; border-radius: 50%; background: #2874f0; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; }
+        .step-header.completed .step-num { background: #388e3c; }
+        .step-content { display: none; padding: 28px 32px; }
+        .step-card.active .step-content { display: block; }
+        .step-card.active .step-header { background: #e3f0ff; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: #333; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1.5px solid #e0e7ef; border-radius: 8px; font-size: 1.08rem; background: #f7faff; transition: border 0.2s; }
+        .form-group input:focus, .form-group textarea:focus { border: 1.5px solid #2874f0; outline: none; }
+        .payment-options { display: flex; gap: 24px; margin-top: 10px; }
+        .payment-option { display: flex; align-items: center; gap: 10px; background: #f5f7fa; border-radius: 8px; padding: 14px 22px; cursor: pointer; border: 2px solid transparent; transition: border 0.2s, box-shadow 0.2s; font-size: 1.08rem; }
+        .payment-option.selected, .payment-option:hover { border: 2px solid #2874f0; box-shadow: 0 2px 8px rgba(40,116,240,0.08); }
+        .payment-option input[type="radio"] { accent-color: #2874f0; width: 18px; height: 18px; }
+        .payment-icon { font-size: 1.5rem; }
+        .order-summary-side { flex: 1.1; background: #fff; border-radius: 10px; box-shadow: 0 2px 12px rgba(40,116,240,0.06); padding: 32px 24px; height: fit-content; position: sticky; top: 40px; }
+        .order-summary-side h3 { margin-bottom: 18px; font-size: 1.2rem; color: #2874f0; }
+        .order-summary-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 1.08rem; }
+        .order-summary-total { font-size: 1.2rem; font-weight: 700; color: #fb641b; }
+        .order-items { margin-bottom: 18px; }
+        .order-item { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .order-item img { width: 48px; height: 48px; object-fit: contain; border-radius: 6px; background: #f9f9f9; }
+        .place-order-btn { width: 100%; margin-top: 24px; padding: 16px 0; background: linear-gradient(90deg, #2874f0 60%, #00c6fb 100%); color: #fff; border: none; border-radius: 8px; font-size: 1.18rem; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(40,116,240,0.08); letter-spacing: 1px; transition: background 0.2s; }
+        @media (max-width: 900px) {
+            .checkout-main { flex-direction: column; gap: 18px; }
+            .order-summary-side { position: static; margin-top: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="checkout-main">
+        <div class="checkout-steps">
+            <!-- Step 1: Address -->
+            <div class="step-card active" id="step-address">
+                <div class="step-header"><span class="step-num">1</span> Delivery Address</div>
+                <div class="step-content">
+                    <form id="address-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <textarea id="address" name="address" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <button type="button" class="place-order-btn" id="to-summary">Save & Continue</button>
+                    </form>
+                </div>
+            </div>
+            <!-- Step 2: Order Summary -->
+            <div class="step-card" id="step-summary">
+                <div class="step-header"><span class="step-num">2</span> Order Summary</div>
+                <div class="step-content">
+                    <div class="order-items" id="order-items"></div>
+                    <button type="button" class="place-order-btn" id="to-payment">Continue to Payment</button>
+                </div>
+            </div>
+            <!-- Step 3: Payment -->
+            <div class="step-card" id="step-payment">
+                <div class="step-header"><span class="step-num">3</span> Payment</div>
+                <div class="step-content">
+                    <form id="payment-form">
+                        <div class="payment-options">
+                            <label class="payment-option" id="cod-option">
+                                <input type="radio" name="payment" value="COD" required>
+                                <span class="payment-icon"><i class="fa-solid fa-truck"></i></span> Cash on Delivery
+                            </label>
+                            <label class="payment-option" id="upi-option">
+                                <input type="radio" name="payment" value="UPI" required>
+                                <span class="payment-icon"><i class="fa-brands fa-google-pay"></i></span> UPI
+                            </label>
+                        </div>
+                        <button class="place-order-btn" type="submit">Place Order</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="order-summary-side" id="order-summary">
+            <h3>Order Summary</h3>
+            <div class="order-items" id="side-order-items"></div>
+            <div class="order-summary-row"><span>Subtotal</span><span id="summary-subtotal">₹0</span></div>
+            <div class="order-summary-row"><span>Shipping</span><span id="summary-shipping">₹50</span></div>
+            <div class="order-summary-row order-summary-total"><span>Total</span><span id="summary-total">₹0</span></div>
+        </div>
+    </div>
+    <!-- UPI Payment Modal -->
+    <div id="upi-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.35);z-index:9999;align-items:center;justify-content:center;">
+      <div style="background:#fff;padding:36px 32px 28px 32px;border-radius:16px;box-shadow:0 4px 32px rgba(40,116,240,0.13);max-width:350px;width:90vw;text-align:center;position:relative;">
+        <h2 style="color:#2874f0;margin-bottom:18px;font-size:1.3rem;">Pay via UPI</h2>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=shop@upi&pn=PerfumeShop&am=AMOUNT" alt="UPI QR" id="upi-qr" style="margin-bottom:14px;border-radius:8px;">
+        <div style="font-size:1.08rem;margin-bottom:10px;">UPI ID: <b id="upi-id">shop@upi</b></div>
+        <div style="font-size:0.98rem;color:#555;margin-bottom:18px;">Scan QR or pay to UPI ID above.<br>After payment, click below.</div>
+        <button id="upi-paid-btn" style="background:#388e3c;color:#fff;padding:10px 28px;border:none;border-radius:6px;font-size:1.08rem;cursor:pointer;">I have paid</button>
+        <button id="upi-cancel-btn" style="background:#eee;color:#2874f0;padding:8px 18px;border:none;border-radius:6px;font-size:0.98rem;cursor:pointer;margin-left:10px;">Cancel</button>
+      </div>
+    </div>
+    <script src="checkout.js"></script>
+</body>
+</html> 

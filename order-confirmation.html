@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: #f5f5f5; }
+        .confirm-container { max-width: 600px; margin: 60px auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 40px 32px; text-align: center; }
+        .confirm-title { font-size: 2rem; font-weight: 600; color: #2874f0; margin-bottom: 18px; }
+        .order-id { font-size: 1.1rem; color: #555; margin-bottom: 18px; }
+        .order-summary { text-align: left; margin: 24px 0; }
+        .order-item { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .order-item img { width: 40px; height: 40px; object-fit: contain; border-radius: 4px; background: #f9f9f9; }
+        .delivery-address { background: #f8f8f8; border-radius: 6px; padding: 14px; margin: 18px 0; text-align: left; }
+        .track-btn { margin-top: 24px; padding: 12px 36px; background: #2874f0; color: #fff; border: none; border-radius: 4px; font-size: 1.1rem; font-weight: 500; cursor: pointer; transition: background 0.2s; }
+    </style>
+</head>
+<body>
+    <div class="confirm-container">
+        <div class="confirm-title">Thank you for your order!</div>
+        <div class="order-id" id="order-id">Order ID: #</div>
+        <div class="order-summary" id="order-summary"></div>
+        <div class="delivery-address" id="delivery-address"></div>
+        <button class="track-btn" id="track-btn">Track Order</button>
+    </div>
+    <script src="order-confirmation.js"></script>
+</body>
+</html> 
